@@ -8,15 +8,19 @@ pandocでHTMLを作成した後、tableのwidth指定を削除しなければな
 
 他に誤りや修正すべき点を見つけた方は、[GitHubのIssue](https://github.com/kaityo256/python_zero/issues)にてご指摘いただければ幸いです。
 
-最終更新日：2026年11月27日
+最終更新日：2026年12月6日
 
 ## 第9刷正誤表
 
-2025年12月8日以降の各章のREADME.mdの修正を以下にまとめました。ページ番号は確認後に記入するため、現在のファイル名と行数で示します。第7刷正誤表に記載済みの修正も含みます。
+主にGoogle Colabのアップデートにより、修正が必要になった箇所です。学生が間違いやすい箇所への注意の追加や、課題の順序の入れ替えなども含みます。
 
 <!-- prettier-ignore -->
 | ファイル名・行数 | 誤 | 正 |
 | --- | --- | --- |
+| p. 59 | 課題2と発展課題の順序を入れ替える<br>4.8.2 課題2 オリジナルのフラクタル曲線<br> 4.8.3 発展課題 色付きフラクタル曲線 | <br> 4.8.2 課題2 色付きフラクタル曲線<br> 4.8.3 発展課題 オリジナルのフラクタル曲線|
+| p. 59 | 4.8.2 課題2 オリジナルのフラクタル曲線<br> 6つ目のセルの`b`のリストに好きなベクトル列を入れて、| 4.8.3 発展課題 オリジナルのフラクタル曲線<br> 6つ目もしくは8つ目のセルのbのリストに好きなベクトル列を入れて、|
+| p. 59 | オリジナルのフラクタル曲線は「6つ目のセル」の`b`を変更する。 | 「6つ目もしくは8つ目のセル」の`b`を変更する。 |
+| p. 60 | 4.8.4 内包表記 | 4.8.4 リスト内包表記について|
 | p.75 | 1. aptitudeのインストール<br> まず、Debianのパッケージ管理ソフトウェアである`aptitude`をインストールする。最初のセルに以下を入力、実行せよ。冒頭の「!」を忘れないこと。<br>`!apt install aptitude`<br>最後に「Processing triggers for libc-bin (2.27-3buntu1) ...」などと表示され、実行が修了したら完了である。| 1. パッケージのアップデート<br>まず、パッケージのアップデートをしよう。冒頭の`!`の入力を忘れないこと。<br>`!apt-get update -qq`<br> 最後に「W: Skipping acquire of configured file ...」という警告が出るが、無視して良い。 |
 | p. 75 | 2. MeCabのインストール<br>次に、先程インストールした`aptitude`を使ってMeCabと必要なライブラリをインストールする。最後の-yを忘れないように<br>`!aptitude install git make curl xz-utils file -y`<br>`!aptitude install mecab libmecab-dev mecab-ipadic-utf8 -y` | 2. MeCabのインストール <br> 形態素解析のライブラリMeCabをインストールする。<br> `!pip install -q mecab-python3 unidic-lite` <br> 出力の最後に<br> `Building wheel for unidic-lite (setup.py) ... done` <br>などと表示されれば完了である。|
 | p. 76 | 3. MeCabのPythonバインディングのインストール | この節を削除。以降の節番号を一つずつ繰り上げる。 |
@@ -24,17 +28,8 @@ pandocでHTMLを作成した後、tableのwidth指定を削除しなければな
 | p. 78 | `show_top10`関数の12行目。<br>`print(k + ":" + str(v))` | `print(f"{v}:{k}")` |
 | p. 78 | 11. フォントのインストール<br>`Processing triggers for fontconfig (2.12.6-0ubuntu2) ...` | `Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...` |
 | p. 79 | 「13. 名詞を抽出する関数<br>節の最後に注意を追加。 |……に気をつけよ。また、`node.surface + " "`のところで、`" "`に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。|
-| `string/README.md:510` | `get_words`関数の7行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞":`|
-| `howtowork/README.md:63-70` | 加算のバイトコード例が`LOAD_CONST 3`、`LOAD_CONST 4`、`BINARY_ADD`で、説明も`BINARY_ADD`に基づいている。 | `LOAD_CONST 0 (3)`、`LOAD_CONST 0 (4)`、`BINARY_OP 0 (+)`に変更し、演算を指定する`BINARY_OP`の説明にする。 |
-| `howtowork/README.md:85-87` | 逆ポーランド記法の説明で使う命令列が`LOAD_CONST 3`、`LOAD_CONST 4`、`BINARY_ADD`。 | 命令列を`LOAD_CONST 0 (3)`、`LOAD_CONST 0 (4)`、`BINARY_OP 0 (+)`に変更する。 |
-| `howtowork/README.md:116-124` | `dis.dis("a * b + c")`の表示例に`BINARY_MULTIPLY`と`BINARY_ADD`がある。 | `RESUME`、`BINARY_OP 5 (*)`、`BINARY_OP 0 (+)`を含む表示例に更新する。 |
-| `howtowork/README.md:139-147` | `dis.dis("a + b * c")`の表示例に`BINARY_MULTIPLY`と`BINARY_ADD`がある。 | `RESUME`、`BINARY_OP 5 (*)`、`BINARY_OP 0 (+)`を含む表示例に更新する。 |
-| `howtowork/README.md:360-368` | 発展課題の`dis.dis("a + b * c")`の表示例に`BINARY_MULTIPLY`と`BINARY_ADD`がある。 | `RESUME`、`BINARY_OP 5 (*)`、`BINARY_OP 0 (+)`を含む表示例に更新する。 |
-| `list/README.md:578-624` | 課題2が「オリジナルのフラクタル曲線」で、色付きフラクタル曲線は発展課題。 | 課題2を「色つきのフラクタル曲線」とし、「オリジナルのフラクタル曲線」を発展課題に移す。元の「完成したら、オリジナルのフラクタル図形も色付きにしてみよ。」は削除する。 |
-| `list/README.md:590,617` | 色を変える箇所について、`draw_line_color`関数内であることだけを示す。 | `c = colors[0]`の行に「ここを後で修正する」と加え、ヒント1でも修正箇所を明示する。 |
-| `list/README.md:624` | オリジナルのフラクタル曲線は「6つ目のセル」の`b`を変更する。 | 「6つ目もしくは8つ目のセル」の`b`を変更する。 |
-| `list/README.md:634` | 見出し「内包表記」 | 見出し「内包表記について」 |
-| `dp/README.md:348` | 「また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。」 | この一文を削除する。 |
+| p. 79 | `get_words`関数の7行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞":`|
+| p. 181 | また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。 | この一文を削除。 |
 
 ## 第7刷正誤表
 

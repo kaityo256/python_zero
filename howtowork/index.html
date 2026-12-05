@@ -316,11 +316,11 @@
                   <figcaption aria-hidden="true">スタック</figcaption>
                   </figure>
                   <p><strong>スタック(stack)</strong>とは、データ構造の一つである。重い荷物を積み上げたような状態を想像せよ。荷物は重いので、一度に一つしか持ち上げることができない。従って、「手持ちの荷物を一番上に積む」か「一番上の荷物を取り出す」ことしかできず、積み上がった荷物の途中に別の荷物を入れたり、一番上ではない荷物を取り出すこともできない。新しい荷物を一番上に載せることをプッシュ(push)、積み上がった荷物の一番上にあるものを取り出すことをポップ(pop)と呼ぶ。</p>
-                  <p>スタックでは「入った順番」と「出る順番」が逆になっている。これを「後入れ先出し」の意味でLast
+                  <p>スタックでは「入った順番」と「出る順番」が逆になっている。これを「後入れ先出し」の意味で<strong>Last
                   In First Out
-                  (LIFO)と呼ぶ。逆に、「最初に入った人が最初に出てくる」ようなデータ構造は「先入れ先出し」の意味でFirst
+                  (LIFO)</strong>と呼ぶ。逆に、「最初に入った人が最初に出てくる」ようなデータ構造は「先入れ先出し」の意味で<strong>First
                   In First Out
-                  (FIFOと呼び、このような振る舞いをするデータ構造を<strong>キュー(queue)</strong>と呼ぶ。</p>
+                  (FIFO)</strong>と呼び、このような振る舞いをするデータ構造を<strong>キュー(queue)</strong>と呼ぶ。</p>
                   <p>Pythonはの仮想マシンは、スタックにデータをプッシュしたりポップしたりすることでプログラムを実行する。たとえば<code>3 + 4</code>というプログラムは、</p>
                   <div class="sourceCode" id="cb1"><pre
                   class="sourceCode txt"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>LOAD_CONST               0 (3)</span>
@@ -561,8 +561,8 @@
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>             12 BINARY_OP                0 (+)</span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>             16 RETURN_VALUE</span></code></pre></div>
                   <p>という表示が得られる。ここから、<code>a,b,c</code>を<code>1,2,3</code>に変換し、バイトコードの順番どおりに”
-                  1 2 3 *
-                  +“と並べれば、<code>1 + 2 * 3</code>の逆ポーランド記法が得られる。なお、<code>dis.dis</code>に数字ではなくアルファベットを入力するのは、最適化により計算されてしまうことを防ぐためだ。</p>
+                  1 2 3 _
+                  +“と並べれば、<code>1 + 2 _ 3</code>の逆ポーランド記法が得られる。なお、<code>dis.dis</code>に数字ではなくアルファベットを入力するのは、最適化により計算されてしまうことを防ぐためだ。</p>
                   <p>同様にして、以下の中置記法の計算式を逆ポーランド記法に変換し、先程実装した計算機で実行し答えが合っていることを確かめよ。演算子の優先順位も考慮すること。</p>
                   <ul>
                   <li><code>1 + 2 * 3 - 4</code></li>

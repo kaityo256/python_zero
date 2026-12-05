@@ -254,9 +254,10 @@
                   <p>拙著『ゼロから学ぶPythonプログラミング』につきまして、以下のミスや修正点が見つかっております。ご迷惑をおかけして申し訳ありません。</p>
                   <p>他に誤りや修正すべき点を見つけた方は、<a
                   href="https://github.com/kaityo256/python_zero/issues">GitHubのIssue</a>にてご指摘いただければ幸いです。</p>
-                  <p>最終更新日：2026年11月27日</p>
+                  <p>最終更新日：2026年12月6日</p>
                   <h1 id="第9刷正誤表">第9刷正誤表</h1>
-                  <p>2025年12月8日以降の各章のREADME.mdの修正を以下にまとめました。ページ番号は確認後に記入するため、現在のファイル名と行数で示します。第7刷正誤表に記載済みの修正も含みます。</p>
+                  <p>主にGoogle
+                  Colabのアップデートにより、修正が必要になった箇所です。学生が間違いやすい箇所への注意の追加や、課題の順序の入れ替えなども含みます。</p>
                   <!-- prettier-ignore -->
                   <table>
                   <colgroup>
@@ -272,6 +273,31 @@
                   </tr>
                   </thead>
                   <tbody>
+                  <tr>
+                  <td>p. 59</td>
+                  <td>課題2と発展課題の順序を入れ替える<br>4.8.2 課題2
+                  オリジナルのフラクタル曲線<br> 4.8.3 発展課題
+                  色付きフラクタル曲線</td>
+                  <td><br> 4.8.2 課題2 色付きフラクタル曲線<br> 4.8.3
+                  発展課題 オリジナルのフラクタル曲線</td>
+                  </tr>
+                  <tr>
+                  <td>p. 59</td>
+                  <td>4.8.2 課題2 オリジナルのフラクタル曲線<br>
+                  6つ目のセルの<code>b</code>のリストに好きなベクトル列を入れて、</td>
+                  <td>4.8.3 発展課題 オリジナルのフラクタル曲線<br>
+                  6つ目もしくは8つ目のセルのbのリストに好きなベクトル列を入れて、</td>
+                  </tr>
+                  <tr>
+                  <td>p. 59</td>
+                  <td>オリジナルのフラクタル曲線は「6つ目のセル」の<code>b</code>を変更する。</td>
+                  <td>「6つ目もしくは8つ目のセル」の<code>b</code>を変更する。</td>
+                  </tr>
+                  <tr>
+                  <td>p. 60</td>
+                  <td>4.8.4 内包表記</td>
+                  <td>4.8.4 リスト内包表記について</td>
+                  </tr>
                   <tr>
                   <td>p.75</td>
                   <td>1. aptitudeのインストール<br>
@@ -312,36 +338,16 @@
                   (2.15.0-1.1ubuntu2)
                   …<code>| | p. 79 | 「13. 名詞を抽出する関数&lt;br&gt;節の最後に注意を追加。 |……に気をつけよ。また、</code>node.surface
                   +” “<code>のところで、</code>”
-                  “<code>に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。| |</code>string/README.md:510<code>|</code>get_words<code>関数の7行目。</code>u”一般”<code>を</code>u”普通名詞”<code>に。&lt;br&gt;</code>if
+                  “<code>に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。| | p. 79 |</code>get_words<code>関数の7行目。</code>u”一般”<code>を</code>u”普通名詞”<code>に。&lt;br&gt;</code>if
                   a[0] == u”名詞” and a[1] ==u”一般”:<code>|</code>if
-                  a[0] == u”名詞” and a[1]
-                  ==u”普通名詞”:<code>| |</code>howtowork/README.md:63-70<code>| 加算のバイトコード例が</code>LOAD_CONST
-                  3<code>、</code>LOAD_CONST
-                  4<code>、</code>BINARY_ADD<code>で、説明も</code>BINARY_ADD<code>に基づいている。 |</code>LOAD_CONST
-                  0 (3)<code>、</code>LOAD_CONST 0
-                  (4)<code>、</code>BINARY_OP 0
-                  (+)<code>に変更し、演算を指定する</code>BINARY_OP<code>の説明にする。 | |</code>howtowork/README.md:85-87<code>| 逆ポーランド記法の説明で使う命令列が</code>LOAD_CONST
-                  3<code>、</code>LOAD_CONST
-                  4<code>、</code>BINARY_ADD<code>。 | 命令列を</code>LOAD_CONST
-                  0 (3)<code>、</code>LOAD_CONST 0
-                  (4)<code>、</code>BINARY_OP 0
-                  (+)<code>に変更する。 | |</code>howtowork/README.md:116-124<code>|</code>dis.dis(“a
-                  * b +
-                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
-                  5 (<em>)<code>、</code>BINARY_OP 0
-                  (+)<code>を含む表示例に更新する。 | |</code>howtowork/README.md:139-147<code>|</code>dis.dis(“a
-                  + b *
-                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
-                  5 (</em>)<code>、</code>BINARY_OP 0
-                  (+)<code>を含む表示例に更新する。 | |</code>howtowork/README.md:360-368<code>| 発展課題の</code>dis.dis(“a
-                  + b *
-                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
-                  5 (*)<code>、</code>BINARY_OP 0
-                  (+)<code>を含む表示例に更新する。 | |</code>list/README.md:578-624<code>| 課題2が「オリジナルのフラクタル曲線」で、色付きフラクタル曲線は発展課題。 | 課題2を「色つきのフラクタル曲線」とし、「オリジナルのフラクタル曲線」を発展課題に移す。元の「完成したら、オリジナルのフラクタル図形も色付きにしてみよ。」は削除する。 | |</code>list/README.md:590,617<code>| 色を変える箇所について、</code>draw_line_color<code>関数内であることだけを示す。 |</code>c
-                  =
-                  colors[0]<code>の行に「ここを後で修正する」と加え、ヒント1でも修正箇所を明示する。 | |</code>list/README.md:624<code>| オリジナルのフラクタル曲線は「6つ目のセル」の</code>b<code>を変更する。 | 「6つ目もしくは8つ目のセル」の</code>b<code>を変更する。 | |</code>list/README.md:634<code>| 見出し「内包表記」 | 見出し「内包表記について」 | |</code>dp/README.md:348`</td>
-                  <td>「また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。」</td>
-                  <td>この一文を削除する。</td>
+                  a[0] == u”名詞” and a[1] ==u”普通名詞”:`</td>
+                  <td></td>
+                  <td></td>
+                  </tr>
+                  <tr>
+                  <td>p. 181</td>
+                  <td>また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。</td>
+                  <td>この一文を削除。</td>
                   </tr>
                   </tbody>
                   </table>
