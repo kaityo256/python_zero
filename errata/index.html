@@ -234,8 +234,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <script defer=""
-        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+        <script src="/usr/share/javascript/mathjax/MathJax.js"
         type="text/javascript"></script>
         <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
@@ -255,7 +254,97 @@
                   <p>拙著『ゼロから学ぶPythonプログラミング』につきまして、以下のミスや修正点が見つかっております。ご迷惑をおかけして申し訳ありません。</p>
                   <p>他に誤りや修正すべき点を見つけた方は、<a
                   href="https://github.com/kaityo256/python_zero/issues">GitHubのIssue</a>にてご指摘いただければ幸いです。</p>
-                  <p>最終更新日：2025年12月8日</p>
+                  <p>最終更新日：2026年11月27日</p>
+                  <h1 id="第9刷正誤表">第9刷正誤表</h1>
+                  <p>2025年12月8日以降の各章のREADME.mdの修正を以下にまとめました。ページ番号は確認後に記入するため、現在のファイル名と行数で示します。第7刷正誤表に記載済みの修正も含みます。</p>
+                  <!-- prettier-ignore -->
+                  <table>
+                  <colgroup>
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
+                  </colgroup>
+                  <thead>
+                  <tr>
+                  <th>ファイル名・行数</th>
+                  <th>誤</th>
+                  <th>正</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr>
+                  <td>p.75</td>
+                  <td>1. aptitudeのインストール<br>
+                  まず、Debianのパッケージ管理ソフトウェアである<code>aptitude</code>をインストールする。最初のセルに以下を入力、実行せよ。冒頭の「!」を忘れないこと。<br><code>!apt install aptitude</code><br>最後に「Processing
+                  triggers for libc-bin (2.27-3buntu1)
+                  …」などと表示され、実行が修了したら完了である。</td>
+                  <td>1.
+                  パッケージのアップデート<br>まず、パッケージのアップデートをしよう。冒頭の<code>!</code>の入力を忘れないこと。<br><code>!apt-get update -qq</code><br>
+                  最後に「W: Skipping acquire of configured file
+                  …」という警告が出るが、無視して良い。</td>
+                  </tr>
+                  <tr>
+                  <td>p. 75</td>
+                  <td>2.
+                  MeCabのインストール<br>次に、先程インストールした<code>aptitude</code>を使ってMeCabと必要なライブラリをインストールする。最後の-yを忘れないように<br><code>!aptitude install git make curl xz-utils file -y</code><br><code>!aptitude install mecab libmecab-dev mecab-ipadic-utf8 -y</code></td>
+                  <td>2. MeCabのインストール <br>
+                  形態素解析のライブラリMeCabをインストールする。<br>
+                  <code>!pip install -q mecab-python3 unidic-lite</code>
+                  <br> 出力の最後に<br>
+                  <code>Building wheel for unidic-lite (setup.py) ... done</code>
+                  <br>などと表示されれば完了である。</td>
+                  </tr>
+                  <tr>
+                  <td>p. 76</td>
+                  <td>3. MeCabのPythonバインディングのインストール</td>
+                  <td>この節を削除。以降の節番号を一つずつ繰り上げる。</td>
+                  </tr>
+                  <tr>
+                  <td>p. 78<code>|</code>show_top10<code>関数の8行目。</code>u”一般”<code>を</code>u”普通名詞”<code>に。&lt;br&gt;</code>if
+                  a[0] == u”名詞” and a[1] ==u”一般” and key !=
+                  ““:<code>|</code>if a[0] == u”名詞” and a[1]
+                  ==u”普通名詞” and key !=
+                  ““:<code>| | p. 78 |</code>show_top10<code>関数の12行目。&lt;br&gt;</code>print(k
+                  +”:” +
+                  str(v))<code>|</code>print(f”{v}:{k}“)<code>| | p. 78 | 11. フォントのインストール&lt;br&gt;</code>Processing
+                  triggers for fontconfig (2.12.6-0ubuntu2)
+                  …<code>|</code>Processing triggers for fontconfig
+                  (2.15.0-1.1ubuntu2)
+                  …<code>| | p. 79 | 「13. 名詞を抽出する関数&lt;br&gt;節の最後に注意を追加。 |……に気をつけよ。また、</code>node.surface
+                  +” “<code>のところで、</code>”
+                  “<code>に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。| |</code>string/README.md:510<code>|</code>get_words<code>関数の7行目。</code>u”一般”<code>を</code>u”普通名詞”<code>に。&lt;br&gt;</code>if
+                  a[0] == u”名詞” and a[1] ==u”一般”:<code>|</code>if
+                  a[0] == u”名詞” and a[1]
+                  ==u”普通名詞”:<code>| |</code>howtowork/README.md:63-70<code>| 加算のバイトコード例が</code>LOAD_CONST
+                  3<code>、</code>LOAD_CONST
+                  4<code>、</code>BINARY_ADD<code>で、説明も</code>BINARY_ADD<code>に基づいている。 |</code>LOAD_CONST
+                  0 (3)<code>、</code>LOAD_CONST 0
+                  (4)<code>、</code>BINARY_OP 0
+                  (+)<code>に変更し、演算を指定する</code>BINARY_OP<code>の説明にする。 | |</code>howtowork/README.md:85-87<code>| 逆ポーランド記法の説明で使う命令列が</code>LOAD_CONST
+                  3<code>、</code>LOAD_CONST
+                  4<code>、</code>BINARY_ADD<code>。 | 命令列を</code>LOAD_CONST
+                  0 (3)<code>、</code>LOAD_CONST 0
+                  (4)<code>、</code>BINARY_OP 0
+                  (+)<code>に変更する。 | |</code>howtowork/README.md:116-124<code>|</code>dis.dis(“a
+                  * b +
+                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
+                  5 (<em>)<code>、</code>BINARY_OP 0
+                  (+)<code>を含む表示例に更新する。 | |</code>howtowork/README.md:139-147<code>|</code>dis.dis(“a
+                  + b *
+                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
+                  5 (</em>)<code>、</code>BINARY_OP 0
+                  (+)<code>を含む表示例に更新する。 | |</code>howtowork/README.md:360-368<code>| 発展課題の</code>dis.dis(“a
+                  + b *
+                  c”)<code>の表示例に</code>BINARY_MULTIPLY<code>と</code>BINARY_ADD<code>がある。 |</code>RESUME<code>、</code>BINARY_OP
+                  5 (*)<code>、</code>BINARY_OP 0
+                  (+)<code>を含む表示例に更新する。 | |</code>list/README.md:578-624<code>| 課題2が「オリジナルのフラクタル曲線」で、色付きフラクタル曲線は発展課題。 | 課題2を「色つきのフラクタル曲線」とし、「オリジナルのフラクタル曲線」を発展課題に移す。元の「完成したら、オリジナルのフラクタル図形も色付きにしてみよ。」は削除する。 | |</code>list/README.md:590,617<code>| 色を変える箇所について、</code>draw_line_color<code>関数内であることだけを示す。 |</code>c
+                  =
+                  colors[0]<code>の行に「ここを後で修正する」と加え、ヒント1でも修正箇所を明示する。 | |</code>list/README.md:624<code>| オリジナルのフラクタル曲線は「6つ目のセル」の</code>b<code>を変更する。 | 「6つ目もしくは8つ目のセル」の</code>b<code>を変更する。 | |</code>list/README.md:634<code>| 見出し「内包表記」 | 見出し「内包表記について」 | |</code>dp/README.md:348`</td>
+                  <td>「また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。」</td>
+                  <td>この一文を削除する。</td>
+                  </tr>
+                  </tbody>
+                  </table>
                   <h1 id="第7刷正誤表">第7刷正誤表</h1>
                   <p>主にGoogle
                   Colabのアップデートにより、修正が必要になった箇所です。</p>
@@ -366,11 +455,12 @@
                   </table>
                   <h1 id="第56刷正誤表">第5,6刷正誤表</h1>
                   <p>以下の誤植は5,6刷のものです。</p>
+                  <!-- prettier-ignore -->
                   <table>
                   <colgroup>
-                  <col style="width: 3%" />
-                  <col style="width: 34%" />
-                  <col style="width: 62%" />
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
                   </colgroup>
                   <thead>
                   <tr>
@@ -426,6 +516,7 @@
                   </table>
                   <h1 id="第34刷正誤表">第3,4刷正誤表</h1>
                   <p>以下の誤植は第3,4刷及びKindle版でも未修正のものです。</p>
+                  <!-- prettier-ignore -->
                   <table>
                   <colgroup>
                   <col style="width: 6%" />
@@ -473,6 +564,7 @@
                   </table>
                   <h1 id="第2刷正誤表">第2刷正誤表</h1>
                   <p>以下の誤植は第2刷のもので、第3刷及びKindle版では修正されています。</p>
+                  <!-- prettier-ignore -->
                   <table>
                   <colgroup>
                   <col style="width: 4%" />
@@ -563,11 +655,12 @@
                   </table>
                   <h1 id="第1刷正誤表">第1刷正誤表</h1>
                   <p>以下の誤植については書籍版第1刷にあるものであり、第2刷及びKindle版では修正されています。</p>
+                  <!-- prettier-ignore -->
                   <table>
                   <colgroup>
-                  <col style="width: 3%" />
-                  <col style="width: 47%" />
-                  <col style="width: 48%" />
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
+                  <col style="width: 33%" />
                   </colgroup>
                   <thead>
                   <tr>

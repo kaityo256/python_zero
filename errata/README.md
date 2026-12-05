@@ -17,15 +17,14 @@ pandocでHTMLを作成した後、tableのwidth指定を削除しなければな
 <!-- prettier-ignore -->
 | ファイル名・行数 | 誤 | 正 |
 | --- | --- | --- |
-| p.75 | 1. aptitudeのインストール<br> まず、Debianのパッケージ管理ソフトウェアである`aptitude`をインストールする。最初のセルに以下を入力、実行せよ。冒頭の「!」を忘れないこと。<br>`!apt install aptitude`<br>最後に「Processing triggers for libc-bin (2.27-3buntu1) ...」などと表示され、実行が修了したら完了である。| 1. パッケージのアップデート<br>パッケージを更新する。まず、パッケージのアップデートをしよう。冒頭の`!`の入力を忘れないこと。<br>`!apt-get update -qq`<br> 最後に「W: Skipping acquire of configured file ...」という警告が出るが、無視して良い。 |
-| p. 75 | 次に、先程インストールした`aptitude`を使ってMeCabと必要なライブラリをインストールする。最後の-yを忘れないように<br>`!aptitude install git make curl xz-utils file -y`<br>`!aptitude install mecab libmecab-dev mecab-ipadic-utf8 -y` | `!pip install -q mecab-python3 unidic-lite`でインストールする。出力例は「Building wheel for unidic-lite (setup.py) ... done」。 |
-| `string/README.md:371` | 「MeCabのPythonバインディングのインストール」で`!pip install mecab-python3==1.0.8`を実行する。 | この手順を削除し、前項の`pip`コマンドでインストールする。以降の手順番号を一つずつ繰り上げる。 |
-| `string/README.md:453` | `a[1] == u"一般"` | `a[1] ==u'普通名詞'` |
-| `string/README.md:457` | `print(k + ":" + str(v))` | `print(f"{v}:{k}")` |
-| `string/README.md:485` | `Processing triggers for fontconfig (2.12.6-0ubuntu2) ...` | `Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...` |
-| `string/README.md:501` | `get_words`の説明には、空白を入れ忘れた場合の注意がない。 | `node.surface + " "`の`" "`に空白を入れ忘れると、ワードクラウドが正しく表示されないことを追記する。 |
-| `string/README.md:510` | `a[1] == u"一般"` | `a[1] == u"普通名詞"` |
-| `string/README.md:547` | ワードクラウドを友人に送り、タイトルを推定させる提案がない。 | 「好きな小説からワードクラウドを作って友人に送り、タイトルを推定させるのも面白い。」を追記する。 |
+| p.75 | 1. aptitudeのインストール<br> まず、Debianのパッケージ管理ソフトウェアである`aptitude`をインストールする。最初のセルに以下を入力、実行せよ。冒頭の「!」を忘れないこと。<br>`!apt install aptitude`<br>最後に「Processing triggers for libc-bin (2.27-3buntu1) ...」などと表示され、実行が修了したら完了である。| 1. パッケージのアップデート<br>まず、パッケージのアップデートをしよう。冒頭の`!`の入力を忘れないこと。<br>`!apt-get update -qq`<br> 最後に「W: Skipping acquire of configured file ...」という警告が出るが、無視して良い。 |
+| p. 75 | 2. MeCabのインストール<br>次に、先程インストールした`aptitude`を使ってMeCabと必要なライブラリをインストールする。最後の-yを忘れないように<br>`!aptitude install git make curl xz-utils file -y`<br>`!aptitude install mecab libmecab-dev mecab-ipadic-utf8 -y` | 2. MeCabのインストール <br> 形態素解析のライブラリMeCabをインストールする。<br> `!pip install -q mecab-python3 unidic-lite` <br> 出力の最後に<br> `Building wheel for unidic-lite (setup.py) ... done` <br>などと表示されれば完了である。|
+| p. 76 | 3. MeCabのPythonバインディングのインストール | この節を削除。以降の節番号を一つずつ繰り上げる。 |
+| p. 78` | `show_top10`関数の8行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般" and key != "":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞" and key != "":` |
+| p. 78 | `show_top10`関数の12行目。<br>`print(k + ":" + str(v))` | `print(f"{v}:{k}")` |
+| p. 78 | 11. フォントのインストール<br>`Processing triggers for fontconfig (2.12.6-0ubuntu2) ...` | `Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...` |
+| p. 79 | 「13. 名詞を抽出する関数<br>節の最後に注意を追加。 |……に気をつけよ。また、`node.surface + " "`のところで、`" "`に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。|
+| `string/README.md:510` | `get_words`関数の7行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞":`|
 | `howtowork/README.md:63-70` | 加算のバイトコード例が`LOAD_CONST 3`、`LOAD_CONST 4`、`BINARY_ADD`で、説明も`BINARY_ADD`に基づいている。 | `LOAD_CONST 0 (3)`、`LOAD_CONST 0 (4)`、`BINARY_OP 0 (+)`に変更し、演算を指定する`BINARY_OP`の説明にする。 |
 | `howtowork/README.md:85-87` | 逆ポーランド記法の説明で使う命令列が`LOAD_CONST 3`、`LOAD_CONST 4`、`BINARY_ADD`。 | 命令列を`LOAD_CONST 0 (3)`、`LOAD_CONST 0 (4)`、`BINARY_OP 0 (+)`に変更する。 |
 | `howtowork/README.md:116-124` | `dis.dis("a * b + c")`の表示例に`BINARY_MULTIPLY`と`BINARY_ADD`がある。 | `RESUME`、`BINARY_OP 5 (*)`、`BINARY_OP 0 (+)`を含む表示例に更新する。 |
