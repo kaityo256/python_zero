@@ -24,10 +24,10 @@ pandocでHTMLを作成した後、tableのwidth指定を削除しなければな
 | p.75 | 1. aptitudeのインストール<br> まず、Debianのパッケージ管理ソフトウェアである`aptitude`をインストールする。最初のセルに以下を入力、実行せよ。冒頭の「!」を忘れないこと。<br>`!apt install aptitude`<br>最後に「Processing triggers for libc-bin (2.27-3buntu1) ...」などと表示され、実行が修了したら完了である。| 1. パッケージのアップデート<br>まず、パッケージのアップデートをしよう。冒頭の`!`の入力を忘れないこと。<br>`!apt-get update -qq`<br> 最後に「W: Skipping acquire of configured file ...」という警告が出るが、無視して良い。 |
 | p. 75 | 2. MeCabのインストール<br>次に、先程インストールした`aptitude`を使ってMeCabと必要なライブラリをインストールする。最後の-yを忘れないように<br>`!aptitude install git make curl xz-utils file -y`<br>`!aptitude install mecab libmecab-dev mecab-ipadic-utf8 -y` | 2. MeCabのインストール <br> 形態素解析のライブラリMeCabをインストールする。<br> `!pip install -q mecab-python3 unidic-lite` <br> 出力の最後に<br> `Building wheel for unidic-lite (setup.py) ... done` <br>などと表示されれば完了である。|
 | p. 76 | 3. MeCabのPythonバインディングのインストール | この節を削除。以降の節番号を一つずつ繰り上げる。 |
-| p. 78` | `show_top10`関数の8行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般" and key != "":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞" and key != "":` |
-| p. 78 | `show_top10`関数の12行目。<br>`print(k + ":" + str(v))` | `print(f"{v}:{k}")` |
-| p. 78 | 11. フォントのインストール<br>`Processing triggers for fontconfig (2.12.6-0ubuntu2) ...` | `Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...` |
-| p. 79 | 「13. 名詞を抽出する関数<br>節の最後に注意を追加。 |……に気をつけよ。また、`node.surface + " "`のところで、`" "`に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。|
+| p. 78 | `show_top10`関数の8行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般" and key != "":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞" and key != "":` |
+| p. 78 | `show_top10` 関数の12行目。<br>`print(k + ":" + str(v))` | <br>`print(f"{v}:{k}")` |
+| p. 78 | 11. フォントのインストール<br>`Processing triggers for fontconfig (2.12.6-0ubuntu2) ...` | <br>`Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...` |
+| p. 79 | 13. 名詞を抽出する関数<br>節の最後の「……に気をつけよ。」の次に空間に関する注意を追加。 |……に気をつけよ。また、`node.surface + " "`のところで、`" "`に空白を入れ忘れると正しくワードクラウドが表示されないので気をつけること。|
 | p. 79 | `get_words`関数の7行目。`u"一般"`を`u"普通名詞"`に。<br>`if a[0] == u"名詞" and a[1] ==u"一般":` | `if a[0] == u"名詞" and a[1] ==u"普通名詞":`|
 | p. 181 | また、ここで得たカロリーは次の『発展課題：解の再構成』で使うので覚えておくこと。 | この一文を削除。 |
 
